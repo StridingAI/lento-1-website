@@ -344,19 +344,14 @@
     const hidden = new Set();
     const order = ['qwen', 'astra', 'lento'];
     const render = (W) => {
-      const H = Math.min(W * 0.95, 340), cx = W / 2 - 4, cy = H / 2 + 4, rad = Math.max(66, Math.min(W / 2 - 72, H / 2 - 28));
+      const H = Math.min(W * 0.96, 330), cx = W / 2, cy = H / 2 + 4, rad = Math.max(80, Math.min(W / 2 - 48, H / 2 - 24));
       const s = svgRoot(box, W, H);
       const n = R.axes.length, ang = i => -Math.PI / 2 + (i * 2 * Math.PI) / n;
       const pt = (i, v) => [cx + Math.cos(ang(i)) * rad * v / 100, cy + Math.sin(ang(i)) * rad * v / 100];
       [25, 50, 75, 100].forEach(t => el('polygon', { points: R.axes.map((_, i) => pt(i, t).join(',')).join(' '), class: 'c-grid', fill: 'none' }, s));
-      const labs = R.axes.map((a, i) => {
+      R.axes.forEach((_, i) => {
         const [x, y] = pt(i, 100);
         el('line', { x1: cx, y1: cy, x2: x, y2: y, class: 'c-grid' }, s);
-        const [lx, ly] = pt(i, 107);
-        const isTopBottom = Math.abs(lx - cx) < 8;
-        const dy = isTopBottom ? (ly < cy ? -4 : 10) : 3.5;
-        const t = el('text', { x: lx, y: ly + dy, 'text-anchor': isTopBottom ? 'middle' : (lx > cx ? 'start' : 'end'), class: 'c-label', style: 'font-size:9.5px' }, s);
-        t.textContent = a; return t;
       });
       order.forEach(k => {
         if (hidden.has(k)) return;
@@ -368,6 +363,20 @@
           requestAnimationFrame(() => requestAnimationFrame(() => { poly.style.transform = 'scale(1)'; poly.style.opacity = 1; }));
         }
         R[k].forEach((v, i) => { const [x, y] = pt(i, v); el('circle', { cx: x, cy: y, r: k === 'lento' ? 3.5 : 2.5, class: 's-' + k, style: 'stroke:none' }, s); });
+      });
+      // Pull labels close into empty outer quadrants (esp. upper-right & lower-left) so the radar stays large & unclipped
+      const labR = [106, 70, 56, 94, 96, 106, 82, 76, 96, 104];
+      const labs = R.axes.map((a, i) => {
+        const [lx, ly] = pt(i, labR[i] || 106);
+        const isTopBottom = Math.abs(lx - cx) < 8;
+        const dy = isTopBottom ? (ly < cy ? -4 : 10) : 3.5;
+        const t = el('text', {
+          x: lx, y: ly + dy,
+          'text-anchor': isTopBottom ? 'middle' : (lx > cx ? 'start' : 'end'),
+          class: 'c-label',
+          style: 'font-size:10px;paint-order:stroke;stroke:var(--surface);stroke-width:3px;stroke-linejoin:round'
+        }, s);
+        t.textContent = a; return t;
       });
       // hover wedges
       R.axes.forEach((a, i) => {
