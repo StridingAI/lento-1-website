@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=8">
+<link rel="stylesheet" href="assets/css/style.css?v=9">
 </head>
 <body>
 
@@ -224,13 +224,10 @@
 <section class="section" id="overview">
   <div class="wrap">
     <p class="eyebrow"><span>01</span>Overview</p>
-    <!-- TODO(overview film): editor is cutting this. Put the file at assets/video/overview.mp4 and swap the placeholder for the <video>. -->
     <div class="film-slot reveal" id="overviewFilm">
-      <div class="film-inner">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M20 16v16l13-8z"/></svg>
-        <p>Overview film</p>
-        <span>In the edit room. Coming soon.</span>
-      </div>
+      <video controls playsinline preload="metadata" poster="assets/video/overview.jpg">
+        <source src="assets/video/overview.mp4" type="video/mp4">
+      </video>
     </div>
 
     <div class="abstract reveal">
