@@ -1,17 +1,916 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lento 1.0</title>
-<link rel="icon" href="lento.png">
-<style>
-  html, body { margin: 0; height: 100%; background: #fff; }
-  body { display: grid; place-items: center; }
-  img { width: min(420px, 70vw); height: auto; }
-</style>
+<meta name="robots" content="noindex, nofollow">
+<title>Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</title>
+<meta name="description" content="Lento 1.0 is an open-weight, real-time robot-use agent built at the Minimal-Complete Agent-Robot Interface and trained purely in simulation.">
+<meta property="og:title" content="Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces">
+<meta property="og:image" content="assets/img/lento.png">
+<link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg?v=3">
+<script>
+  // Apply the saved theme before first paint (default to Day / light).
+  (function () {
+    var t = localStorage.getItem('lento-theme');
+    if (!t) t = 'light';
+    document.documentElement.setAttribute('data-theme', t);
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body>
-  <img src="lento.png" alt="Lento">
+
+<!-- Shared logo symbol: gauge icon + "Lento" wordmark, laid out horizontally like Fig. 1 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="lentoArc" cx="603.3" cy="-1612.3" r="246.5" gradientTransform="translate(0 -673.6) scale(1 -.6)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" style="stop-color:var(--logo-blue)"/>
+      <stop offset="1" style="stop-color:var(--logo-ink)"/>
+    </radialGradient>
+    <g id="lentoIcon">
+      <path class="lg-arc" fill="url(#lentoArc)" d="M818.4,332.8c-73.6-40.5-147.1-61.1-218.4-61.1s-142.5,20.5-211.6,61l-3.5-6c70.2-41.1,142.6-62,215.1-62s147.1,20.8,221.8,61.9l-3.4,6.1h0Z"/>
+      <path class="lg-ink" d="M363.6,262.2l14.5-8.5,24.6,40.4-15,9-24.1-40.9ZM595.5,201.6h17.1v47.8h-17.1v-47.8ZM828.8,253.7l14.6,8.6-24.1,40.7-15.4-8.7,24.9-40.6Z"/>
+      <g class="lg-needle">
+        <path class="lg-ink" d="M589.8,503.7l2.3-191c0-8,4-12,12-12s12,4,11.9,12l2.1,191h-28.3Z"/>
+        <rect class="lg-blue" x="553.7" y="335.2" width="101.5" height="49"/>
+      </g>
+      <path class="lg-ink" d="M604,620.5c-33.5,0-60.8-27.3-60.8-60.8s27.3-60.8,60.8-60.8,60.8,27.3,60.8,60.8-27.3,60.8-60.8,60.8ZM604,512.5c-26.1,0-47.2,21.2-47.2,47.2s21.2,47.2,47.2,47.2,47.2-21.2,47.2-47.2-21.2-47.2-47.2-47.2Z"/>
+      <circle class="lg-ink" cx="604" cy="560" r="25"/>
+    </g>
+    <path id="lentoWord" d="M357,638.7h32v116h66.2v30.8h-98.2v-146.8ZM576.4,739.2h-89.3c3.2,12.7,13.2,19,30,19h56v28h-59c-18,0-32.3-4.8-43-14.5s-16-23-16.1-40c0-17,5.7-30.8,17.1-41.5s26.4-16,44.9-16,32,5.5,43,16.6,16.5,25.7,16.4,43.9v4.5h0ZM488.4,717.4h56.3c-3.7-12.1-12.9-18.2-27.6-18.2s-22.9,6.1-28.7,18.2h0ZM584.4,680.2l68-1.2c30.3,0,45.5,16.3,45.5,49v59h-30.6v-57c0-15.1-6.3-22.7-19-22.7h-33.2v79h-30.7v-106.1ZM705.7,643.4h30.1v35.3h37.2v26.5h-37.2v38c0,8.3,4.5,12.4,13.6,12.4h24.4v31.3h-31c-24.7,0-37.1-12.3-37.1-37v-106.5ZM901,731.6c0,31.8-28.2,57.5-63,57.5s-63-25.7-63-57.5h0c0-31.8,28.2-57.5,63-57.5s63,25.7,63,57.5h0ZM867.5,731.7c0-16.3-13.5-29.5-30.2-29.5s-30.2,13.2-30.2,29.5,13.5,29.5,30.2,29.5,30.2-13.2,30.2-29.5Z" fill-rule="evenodd"/>
+  </defs>
+</svg>
+
+<!-- ============ Fixed chrome: header + theme toggle ============ -->
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#title" aria-label="Lento 1.0 home">
+    <svg class="brand-logo" viewBox="352 195 1345 430" aria-hidden="true">
+      <use href="#lentoIcon"/>
+      <use href="#lentoWord" class="lg-word" transform="translate(905 410) scale(1.45) translate(-357 -713.9)"/>
+    </svg>
+    <span class="brand-ver">1.0</span>
+  </a>
+  <button class="toc-btn" id="tocBtn" type="button" aria-expanded="false" aria-controls="toc">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg>Contents
+  </button>
+  <a class="play-nav-btn" id="playNavBtn" href="#play-with-lento">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    <span>Play with Lento</span>
+  </a>
+  <a class="play-nav-btn piano-nav-btn" id="pianoNavBtn" href="#lento-piano">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+    <span>Lento Piano</span>
+  </a>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch between day and night background" title="Day / Night">
+    <svg class="ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+    <svg class="ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a8.5 8.5 0 1 0 10.8 10.8Z"/></svg>
+    <span class="theme-label" id="themeLabel">Day</span>
+  </button>
+</header>
+
+<!-- ============ Left table of contents (ENPIRE-style) ============ -->
+<nav class="toc" id="toc" aria-label="Contents">
+  <p class="toc-head">Contents</p>
+  <ol>
+    <li><a href="#title">Lento 1.0</a></li>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#inverted-u">The Inverted-U Effect</a></li>
+    <li><a href="#capabilities">Three Core Capabilities</a></li>
+    <li><a href="#training">Training Lento 1.0</a></li>
+    <li><a href="#serving">Serving with RUAInfer</a></li>
+    <li><a href="#performance">Performance</a>
+      <ol>
+        <li><a href="#perf-sim">Simulation Benchmarks</a></li>
+        <li><a href="#perf-capability">Capability Breakdown</a></li>
+        <li><a href="#perf-general">General Capability</a></li>
+        <li><a href="#perf-real">Physical Deployment</a></li>
+      </ol>
+    </li>
+    <li><a href="#play-with-lento">Play with Lento</a></li>
+    <li><a href="#lento-piano">Lento Plays Piano</a></li>
+    <li><a href="#citation">Citation</a></li>
+  </ol>
+  <div class="toc-progress" aria-hidden="true"><span id="tocProgress"></span></div>
+</nav>
+
+<main>
+
+<!-- ============ Part 0: Full-Bleed 2-Row Hero (Row 1: Typing PiP + Spell LENTO; Row 2: Full-Width Keyboard Wall) ============ -->
+<section class="hero hero-fullbleed" id="top">
+  <div class="hero-wall hero-wall-2row">
+    <!-- Row 1: 50% Typing 2-A (with flush 2-B PiP) | 50% Spell LENTO -->
+    <div class="hero-row hero-row-top">
+      <div class="hero-pane">
+        <video muted loop playsinline autoplay preload="auto" poster="assets/video/hero_typing2.jpg?v=4">
+          <source src="assets/video/hero_typing2.mp4?v=4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero-pane">
+        <video muted loop playsinline autoplay preload="auto" poster="assets/video/hero_spell_lento.jpg?v=5">
+          <source src="assets/video/hero_spell_lento.mp4?v=5" type="video/mp4">
+        </video>
+      </div>
+    </div>
+
+    <!-- Row 2: Full-Width Plan B 26-Letter Keyboard Wall -->
+    <div class="hero-pane hero-pane-botkb">
+      <video muted loop playsinline autoplay preload="auto">
+        <source src="assets/video/hero_keyboard.mp4?v=2" type="video/mp4">
+      </video>
+      <a class="hero-kb-cta" href="#play-with-lento">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Type your own word</span>
+        <span class="cta-arr" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Top floating animated tagline (kept at top of page) -->
+  <div class="hero-top-vignette" aria-hidden="true"></div>
+  <div class="hero-floating-tag">
+    <p class="hero-tag-only">Lento in name. Real time in action.</p>
+  </div>
+
+  <a class="scroll-cue" href="#title">
+    <span>Scroll to explore</span>
+    <span class="scroll-mouse" aria-hidden="true"><i></i></span>
+  </a>
+</section>
+
+<!-- ============ Part 0: title + links ============ -->
+<section class="title-block" id="title">
+  <div class="title-glow" aria-hidden="true"></div>
+  <div class="wrap narrow center">
+    <svg class="title-logo reveal" viewBox="352 195 1345 430" role="img" aria-label="Lento logo">
+      <use href="#lentoIcon"/>
+      <use href="#lentoWord" class="lg-word" transform="translate(905 410) scale(1.45) translate(-357 -713.9)"/>
+    </svg>
+    <h1 class="reveal"><span class="t-strong">Lento 1.0</span> Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces</h1>
+    <div class="authors reveal" id="authors">
+      <span>Yixian Zhang<sup>1,2,*</sup></span>
+      <span>Yi Nie<sup>1,2,*</sup></span>
+      <span>Zuojun Li<sup>1,2,*</sup></span>
+      <span>Huanming Zhang<sup>1,*</sup></span>
+      <span>Jing Wei<sup>1,*</sup></span>
+      <span>Zhipeng Hu<sup>1,2</sup></span>
+      <span>Wenbo Li<sup>1,2</sup></span>
+      <span>Jiakai Zhou<sup>1</sup></span>
+      <span>Ke Cheng<sup>1</sup></span>
+      <span>Xu Fu<sup>3</sup></span>
+      <span>Zhijun Chen<sup>3</sup></span>
+      <span>Chunyang Zhu<sup>3</sup></span>
+      <span>Xin Xu<sup>1</sup></span>
+      <span>Jiaji Rao<sup>1,2</sup></span>
+      <span>Xi Luo<sup>1</sup></span>
+      <span>Lei Ke<sup>3</sup></span>
+      <span>Wenhao Tang<sup>1,2</sup></span>
+      <span>Qiuyi Gu<sup>1,2</sup></span>
+      <span>Xu Chen<sup>3</sup></span>
+      <span>Rui Ao<sup>3</sup></span>
+      <span>Kangyu Li<sup>3</sup></span>
+      <span>Minhang Huang<sup>2</sup></span>
+      <span>Chao Chen<sup>2</sup></span>
+      <span>Yuzhuo Miao<sup>4</sup></span>
+      <span>Jialin Zhang<sup>3</sup></span>
+      <span>Baodong Wu<sup>3</sup></span>
+      <span>Quanlu Zhang<sup>3</sup></span>
+      <span>Boxun Li<sup>3</sup></span>
+      <span>Wenbo Ding<sup>1</sup></span>
+      <span>Yu Wang<sup>1</sup></span>
+      <span>Feng Gao<sup>2</sup></span>
+      <span>Chao Yu<sup>1,†</sup></span>
+    </div>
+    <div class="affils reveal">
+      <span><sup>1</sup>Tsinghua University</span>
+      <span><sup>2</sup>Striding AI</span>
+      <span><sup>3</sup>Infinigence</span>
+      <span><sup>4</sup>Zhongguancun Academy</span>
+    </div>
+    <p class="author-notes reveal"><sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Corresponding author</p>
+    <div class="links reveal">
+      <a class="pill" href="#" aria-disabled="true" data-soon>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>arXiv</a>
+      <a class="pill" href="#overview">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" class="fill"/></svg>Video</a>
+      <a class="pill" href="#" aria-disabled="true" data-soon>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9z"/><path d="M4 7.5 12 12l8-4.5M12 12v9"/></svg>Model</a>
+      <a class="pill" href="https://github.com/RLinf/RPent" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8.5 7-5 5 5 5M15.5 7l5 5-5 5"/></svg>Code</a>
+      <a class="pill" href="#citation">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h4"/></svg>BibTeX</a>
+    </div>
+    <div class="links links-infra reveal">
+      <a class="pill pill-logo" href="https://github.com/RLinf/RUAInfer" target="_blank" rel="noopener" aria-label="RUAInfer">
+        <img src="assets/img/ruainfer_logo.png" alt="RUAInfer">
+      </a>
+      <a class="pill pill-logo" href="https://github.com/RLinf/RLark" target="_blank" rel="noopener" aria-label="RLark">
+        <img src="assets/img/rlark_logo.png" alt="RLark">
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 1: Overview ============ -->
+<section class="section" id="overview">
+  <div class="wrap">
+    <p class="eyebrow"><span>01</span>Overview</p>
+    <!-- TODO(overview film): editor is cutting this. Put the file at assets/video/overview.mp4 and swap the placeholder for the <video>. -->
+    <div class="film-slot reveal" id="overviewFilm">
+      <div class="film-inner">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22"/><path d="M20 16v16l13-8z"/></svg>
+        <p>Overview film</p>
+        <span>In the edit room. Coming soon.</span>
+      </div>
+    </div>
+
+    <div class="abstract reveal">
+      <h2 class="h-sub">Abstract</h2>
+      <p>Robot-use agents (RUAs) built on large proprietary vision-language models (VLMs) generalize beyond specialist visuomotor policies, yet remain too slow for real-time physical control. This latency stems from remote API serving, verbose chain-of-thought (CoT) code, and growing visual histories. By contrast, compact open-weight VLMs run far faster, yet lag sharply on physical manipulation. Direct training over unconstrained coding interfaces further obscures what interface structure and capabilities drive generalist control. To address this, we study the action-and-feedback layer between a VLM and robot hardware, termed the <b>Agent-Robot Interface (ARI)</b>. By varying the ARI, we uncover a fundamental bias-variance trade-off. Missing primitives or closed-loop feedback cause approximation bias, whereas redundant APIs and unconstrained coding inflate finite-data learning variance. Balancing both terms, we identify <b>an inverted-U effect of ARIs</b> that favors a Minimal-Complete ARI (Min ARI) regime near expressivity saturation. Within this regime, manipulation reduces to core primitives governed by semantic-spatial grounding, 3D relative motion, and closed-loop self-correction. Because these core capabilities generalize across environments and embodiments, centering control on them enables zero-shot transfer to both unseen benchmarks and physical robots. Guided by these findings, we introduce <b>Lento 1.0</b>, an open-weight RUA built on Qwen3.8-27B at a concrete Min ARI via pure-simulation closed-loop trajectory SFT. Trained on roughly 6.6k trajectories without RL or real-robot data, Lento internalizes all three capabilities without explicit CoT over compact structured inputs and outputs. At runtime, we pair Lento with <b>RUAInfer</b>, combining multi-model cloud acceleration and collaborative cloud-edge acceleration to minimize turn-to-turn latency. Across eight simulation benchmarks spanning four seen and six zero-shot unseen splits, six general multimodal benchmarks, and three physical robots, Lento outperforms open-weight RUAs and approaches GPT-6 Astra while preserving general knowledge. In particular, zero-shot physical trials span cluttered manipulation, disturbance recovery, and unseen tasks such as Sudoku. Together, Lento and RUAInfer achieve <b>0.89&nbsp;s</b> network-excluded real-world end-to-end latency, over 10× faster than GPT-6 Astra.</p>
+    </div>
+
+    <h2 class="h-sub reveal">At a glance</h2>
+    <div class="glance">
+      <!-- Card 1: runtime race (Fig. 1, 1212) -->
+      <article class="g-card reveal" id="cardRuntime">
+        <div class="g-head">
+          <span class="g-mark">Speed</span>
+          <h3>Real E2E time per decision</h3>
+          <p>Network-excluded physical decision seconds. While GPT-6 Astra finishes one turn (11.10 s), Lento completes more than twelve (0.89 s).</p>
+        </div>
+        <div class="race" id="race"></div>
+        <div class="race-foot">
+          <div class="legend-mini"><span><i class="sw sw-infer"></i>Inference</span><span><i class="sw sw-else"></i>Perception &amp; overhead</span></div>
+          <button class="ghost-btn" id="raceReplay" type="button">↻ Replay</button>
+        </div>
+      </article>
+      <!-- Card 2: radar over all 10 benchmark splits (Fig. 1, 1211) -->
+      <article class="g-card reveal" id="cardRadar">
+        <div class="g-head">
+          <span class="g-mark">Generalization</span>
+          <h3>All 10 benchmark splits</h3>
+          <p>4 seen and 6 zero-shot unseen splits (*). Hover an axis for scores, click a name to toggle.</p>
+        </div>
+        <div class="radar" id="radar"></div>
+        <div class="legend" id="radarLegend"></div>
+      </article>
+      <!-- Card 3: speed vs OOD (Fig. 1, bottom right) -->
+      <article class="g-card reveal" id="cardScatter">
+        <div class="g-head">
+          <span class="g-mark">Trade-off</span>
+          <h3>Speed vs. OOD generalization</h3>
+          <p>Only Lento lands in the real-world deployable zone. Hover a point for the numbers.</p>
+        </div>
+        <div class="scatter" id="scatter"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 2: Inverted-U law + Min ARI (Sec. 2.1) ============ -->
+<section class="section tint" id="inverted-u">
+  <div class="wrap">
+    <p class="eyebrow"><span>02</span>Design principle</p>
+    <h2 class="section-title reveal">The Inverted-U Effect and the <span class="hl">Minimal Agent-Robot Interface</span></h2>
+    <p class="lede reveal">An agent talks to a robot through an interface: which primitives it may call, and how. We call this layer the <b>Agent-Robot Interface (ARI)</b>. Make it too small and even a frontier model cannot express the motion it needs. Make it too large and a compact model, trained on finite data, has to learn many ways of writing the same action. Generalization peaks in between.</p>
+
+    <div class="ix-card reveal" id="invertedUWidget"></div>
+    <p class="caption reveal"><b>The inverted-U effect of ARIs.</b> Contracting GPT-6 Astra from unconstrained coding barely lowers its ceiling until the Minimal-Complete ARI <i class="m">I</i>*. Click or hover any regime above to inspect how approximation bias and learning variance trade off.</p>
+
+    <div class="two-col">
+      <div class="reveal">
+        <h3 class="h-mini">Why a curve, and why it bends</h3>
+        <p>Given an interface <i>I</i> and a dataset of <i>N</i> trajectories, the gap between an oracle and the learned compact policy splits into two terms that move in opposite directions as the interface grows.</p>
+        <div class="eq-card">
+          $$J^\star - J(\hat{\pi}_{\mathcal{I},\mathcal{D}}) = \underbrace{\Big(J^\star - \max_{\pi \in \Pi_{\mathcal{I}}} J(\pi)\Big)}_{\text{Approximation Bias}} + \underbrace{\Big(\max_{\pi \in \Pi_{\mathcal{I}}} J(\pi) - J(\hat{\pi}_{\mathcal{I},\mathcal{D}})\Big)}_{\text{Learning Variance}\;\le\; O\left(\sqrt{\mathcal{C}(\Pi_{\mathcal{I}})/N}\right)}$$
+        </div>
+        <ul class="ticks">
+          <li><b>Bias</b> depends only on what <i>I</i> can express. Missing primitives or missing feedback make it large.</li>
+          <li><b>Variance</b> grows with the effective complexity of the policy class. Redundant APIs and free-form code give the same motion many spellings, splitting finite supervision.</li>
+          <li>The peak sits at the <b>expressivity saturation point</b>: the smallest interface on which GPT-6 Astra keeps nearly its full ceiling (61.3% vs. 63.5%).</li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <h3 class="h-mini">ARI expressivity sweep</h3>
+        <p>Zero-shot GPT-6 Astra across four interfaces. Pick a benchmark.</p>
+        <div class="seg" id="t1Seg" role="tablist" aria-label="Benchmark"></div>
+        <div class="chart" id="t1Chart"></div>
+        <div class="legend" id="t1Legend"></div>
+        <details class="tbl-view"><summary>Show table</summary><div id="t1Table"></div></details>
+      </div>
+    </div>
+
+    <h3 class="h-mini reveal" style="margin-top:56px">The Minimal-Complete ARI <i class="m">I</i>*</h3>
+    <p class="reveal">Five primitives shared by every parallel-jaw manipulator: <code>ground</code>, <code>move_pose</code>, <code>move_delta</code>, <code>set_gripper</code>, <code>finish</code>. Dual-arm and mobile robots bind the same reaching and relative-motion capabilities to extra degrees of freedom through an <code>arm</code> selector and base-torso counterparts, without adding new capability types. Explore each primitive, embodiment binding, and closed-loop recovery branch interactively below.</p>
+    <div class="ix-card reveal" id="minAriWidget"></div>
+    <div class="eq-inline reveal">
+      <span class="eq-label">Causal context at turn <i>t</i></span>
+      $$h_t = \big(\ell,\; o_t^{\mathrm{img}},\; s_t,\; \{(a_k, r_k)\}_{k=1}^{t-1}\big)$$
+      <span class="eq-legend"><i>ℓ</i> instruction and ARI spec · <i>o</i><sub>t</sub><sup>img</sup> current multi-view RGB · <i>s</i><sub>t</sub> proprioception and compact scene summary · (<i>a</i><sub>k</sub>, <i>r</i><sub>k</sub>) prior cells and their receipts</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 3: three core capabilities (Sec. 2.2) ============ -->
+<section class="section" id="capabilities">
+  <div class="wrap">
+    <p class="eyebrow"><span>03</span>What actually matters</p>
+    <h2 class="section-title reveal">Isolating <span class="hl">Three Core Capabilities</span> at the Minimal ARI</h2>
+    <p class="lede reveal">Hold the interface, the context and the feedback fixed, and swap only the model. Zero-shot Base Qwen writes perfectly valid <i class="m">I</i>* calls yet succeeds 3.3% of the time, against 61.3% for GPT-6 Astra. Since nothing else differs, the gap must live inside the model, and it comes down to three capabilities that do not depend on the robot body.</p>
+
+    <div class="caps" id="caps">
+      <article class="cap reveal" data-cap="0">
+        <div class="cap-top">
+          <img class="cap-icon" src="assets/img/cap1_icon.webp" alt="">
+          <div><span class="cap-n">①</span><h3>Semantic-Spatial Grounding</h3><p class="cap-api"><code>ground</code> · <code>move_pose</code></p></div>
+        </div>
+        <p>Turn the instruction and the live view into the exact spot the arm should go next: which part of the object, which grasp region, which placement site. Zero-shot VLMs recognise objects but miss the stage-appropriate target or drift under clutter.</p>
+        <div class="cap-evidence"><span class="num">41.2%</span><span>GPT-6 Astra when grounded reaching is removed (from 61.3%)</span></div>
+      </article>
+      <article class="cap reveal" data-cap="1">
+        <div class="cap-top">
+          <img class="cap-icon" src="assets/img/cap2_icon.webp" alt="">
+          <div><span class="cap-n">②</span><h3>3D Relative Motion</h3><p class="cap-api"><code>move_delta</code> · <code>move_base</code> · <code>move_torso</code></p></div>
+        </div>
+        <p>Insertion, articulated pulling, two-arm coordination and base repositioning have no pixel to point at. They need calibrated metric translations and rotations read from 2D views. Zero-shot models flip axes and misjudge magnitudes.</p>
+        <div class="cap-evidence"><span class="num">0.79%</span><span>Base Qwen success with relative motion only</span></div>
+      </article>
+      <article class="cap reveal" data-cap="2">
+        <div class="cap-top">
+          <img class="cap-icon" src="assets/img/cap3_icon.webp" alt="">
+          <div><span class="cap-n">③</span><h3>Closed-Loop Self-Correction</h3><p class="cap-api"><code>r["result"]["status"]</code> · next turn</p></div>
+        </div>
+        <p>Treat every motion as provisional: check the receipt and the new view, then retry or back off. Zero-shot models assume their script worked or repeat the failed command, even with feedback in context.</p>
+        <div class="cap-evidence"><span class="num">18.1%</span><span>GPT-6 Astra limited to a single open-loop turn</span></div>
+      </article>
+    </div>
+
+    <!-- Scrubbable rollouts. TODO(sim videos): replace each filmstrip with the simulation clip when it arrives. -->
+    <div class="rollouts">
+      <figure class="rollout reveal" data-frames="assets/img/rollouts/relmotion_coliseum_{i}.webp" data-n="5">
+        <div class="ro-view"><img alt="Lento stacking three red cubes with two humanoid arms on RoboColiseum"></div>
+        <figcaption><b>② Relative motion</b> RoboColiseum (zero-shot): both humanoid arms stack three red cubes.</figcaption>
+      </figure>
+      <figure class="rollout reveal" data-frames="assets/img/rollouts/relmotion_robocasa_{i}.webp" data-n="5">
+        <div class="ro-view"><img alt="Lento navigating around a kitchen corner to the sink on RoboCasa"></div>
+        <figcaption><b>② Relative motion</b> RoboCasa: chained base turns and translations around the corner to the sink.</figcaption>
+      </figure>
+      <figure class="rollout reveal" data-frames="assets/img/rollouts/recovery_vlabench_{i}.webp" data-n="5">
+        <div class="ro-view"><img alt="Lento recovering from a missed book grasp on VLABench"></div>
+        <figcaption><b>③ Self-correction</b> VLABench (zero-shot): misses the book, retracts, turns the gripper flat, extracts it.</figcaption>
+      </figure>
+      <figure class="rollout reveal" data-frames="assets/img/rollouts/recovery_franka_{i}.webp" data-n="5">
+        <div class="ro-view"><img alt="Lento re-grasping a pink block on a physical Franka arm"></div>
+        <figcaption><b>③ Self-correction</b> Real Franka (zero-shot): the first grasp closes empty; Lento re-grasps and places the block.</figcaption>
+      </figure>
+    </div>
+    <p class="fine center reveal">Move the pointer across a frame (or drag on touch) to scrub through the rollout.</p>
+
+    <div class="callout reveal">
+      <h3>Why these three transfer</h3>
+      <p>End-to-end VLAs map pixels to robot-specific motor commands and tend to memorise their training layouts. The three capabilities above are body-agnostic: grounding anchors targets in pretrained 2D features, relative motion predicts Cartesian displacements in meters and radians, and self-correction reacts to receipts and live views. Concentrating supervision on them is what lets a policy trained only on seen simulation tasks act on unseen benchmarks and real robots.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 4: Training (Sec. 4) ============ -->
+<section class="section tint" id="training">
+  <div class="wrap">
+    <p class="eyebrow"><span>04</span>Training</p>
+    <h2 class="section-title reveal">Training Lento 1.0: <span class="hl">Pure-Simulation</span> Closed-Loop Trajectory SFT</h2>
+    <p class="lede reveal">No teleoperation and no real-robot data. Lento is a 27B open-weight VLM fine-tuned on roughly <b>6.6k verified closed-loop trajectories</b> collected in four simulators, every turn written in <i class="m">I</i>*, with no chain-of-thought.</p>
+
+    <div class="stat-row reveal">
+      <div class="stat"><span class="v">~6.6k</span><span class="k">closed-loop trajectories</span></div>
+      <div class="stat"><span class="v">4</span><span class="k">seen sim sources<br><small>LIBERO · RoboTwin · RoboCasa · RoboPainter</small></span></div>
+      <div class="stat"><span class="v">0</span><span class="k">real-robot demos</span></div>
+      <div class="stat"><span class="v">70–130</span><span class="k">tokens per turn, CoT-free</span></div>
+    </div>
+
+    <h3 class="h-mini reveal">1 · Where the data comes from, and how it is edited</h3>
+    <p class="reveal">Instead of idealized offline demonstrations or free-form scripts, each trajectory is a real multi-turn interaction in simulation, verified and then rewritten so that every turn trains one of the three capabilities.</p>
+    <div class="tabs reveal" id="dataTabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="0">Grounding: semantic queries</button>
+      <button role="tab" aria-selected="false" data-tab="1">Motion: canonical primitives</button>
+      <button role="tab" aria-selected="false" data-tab="2">Recovery: keep the failures</button>
+    </div>
+    <div class="tab-panels reveal" id="dataPanels">
+      <div class="tab-panel" data-panel="0">
+        <p>VLMs recognise objects but are poor at regressing exact pixels. Lento names the target in words and a frozen pointing model, MolmoPoint, turns the words into a pixel. The 27B policy decides <i>which part to touch next</i>; pixel pinpointing is delegated.</p>
+        <div class="diff">
+          <div class="code-card old"><div class="cc-h">Direct pixel supervision <span class="badge bad">✕ Naive SFT</span></div>
+<pre><code>r = robo.<b>move_pose</b>(target={
+<mark class="del">    "point": [u, v],</mark>
+    "camera": "agentview", ...
+})</code></pre></div>
+          <div class="code-card new"><div class="cc-h">Semantic query via MolmoPoint <span class="badge good">✓ Lento</span></div>
+<pre><code>r = robo.<b>move_pose</b>(target={
+<mark class="add">    "query": "open top of yellow-white mug",</mark>
+    "camera": "agentview", ...
+})
+<span class="cm"># internally: [u, v] = MolmoPoint(img, query)</span></code></pre></div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="1" hidden>
+        <p>Single-arm, dual-arm, mobile base-torso and continuous brush strokes are all canonicalised into the same relative primitives. Stripping out free-form coordinate math curbs variance, so a few thousand trajectories can calibrate pretrained 2D features into metric displacements.</p>
+        <div class="prim-grid">
+          <div><code>move_delta(dxyz, rotvec)</code><span>single arm, brush strokes</span></div>
+          <div><code>move_delta(..., arm)</code><span>bimanual</span></div>
+          <div><code>move_base</code> · <code>move_torso</code><span>wheeled mobile</span></div>
+          <div class="x"><code>np.cross(...) · custom IK · while-loops</code><span>removed: many spellings of one motion</span></div>
+        </div>
+      </div>
+      <div class="tab-panel" data-panel="2" hidden>
+        <p>Offline demonstrations only record runs that worked, so a model trained on them never sees a failure. Lento's trajectories keep the authentic failure-to-recovery transitions and supervise cells that read the receipt before moving on.</p>
+        <div class="diff">
+          <div class="code-card old"><div class="cc-h">Open-loop offline trajectory <span class="badge bad">✕ Naive SFT</span></div>
+<pre><code>robo.<b>ground</b>(query="rim of bowl", camera="wrist")
+robo.<b>move_delta</b>(dxyz=[0.03, 0.00, -0.03], ...)
+robo.<b>set_gripper</b>(gripper=1, steps=30)
+robo.<b>move_delta</b>(dxyz=[0.00, 0.00, 0.10], ...)</code></pre></div>
+          <div class="code-card new"><div class="cc-h">Closed-loop trajectory <span class="badge good">✓ Lento</span></div>
+<pre><code>r = robo.<b>move_delta</b>(dxyz=[0.03, 0.00, -0.03])
+<mark class="add"><span class="kw">if</span> r["result"]["status"] == "completed":</mark>
+    r = robo.<b>set_gripper</b>(gripper=1, steps=30)
+<mark class="add"><span class="kw">else</span>:</mark>
+<mark class="add">    robo.<b>move_delta</b>(dxyz=[0.00, 0.00, 0.10])</mark></code></pre></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="compare reveal">
+      <table>
+        <thead><tr><th></th><th>Offline demos</th><th>Free-form coding</th><th>Masked failures</th><th class="us">Lento</th></tr></thead>
+        <tbody>
+          <tr><th>Interface</th><td><i class="m">I</i>* cells</td><td>Unconstrained</td><td>Toolkit</td><td class="us"><i class="m">I</i>* cells</td></tr>
+          <tr><th>Failure turns</th><td>None recorded</td><td>Varies</td><td>Masked out</td><td class="us">Kept and supervised</td></tr>
+          <tr><th>Spellings per motion</th><td>One</td><td>Many</td><td>Several</td><td class="us">One</td></tr>
+          <tr><th>Grounding target</th><td>Pixels</td><td>Pixels / math</td><td>Pixels</td><td class="us">Words → MolmoPoint</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="h-mini reveal">2 · How it is trained</h3>
+    <div class="two-col">
+      <div class="reveal">
+        <p>Each turn supervises only a short canonical Python cell <i>a</i><sub>t</sub> given the causal context <i>h</i><sub>t</sub>. The loss is a per-cell normalised negative log-likelihood over the assistant's cell tokens; system, observation and history tokens are masked.</p>
+        <div class="eq-card">
+          $$\mathcal{L}_{\mathrm{SFT}}(\theta) = -\frac{1}{|\mathcal{D}|} \sum_{(h_t, a_t) \in \mathcal{D}} \frac{1}{|a_t|} \sum_{j=1}^{|a_t|} \log \pi_{\theta}\big(a_{t,j} \mid h_t, a_{t,&lt;j}\big)$$
+        </div>
+      </div>
+      <div class="reveal">
+        <ul class="chips-list">
+          <li><span class="chip">CoT-free</span>Thinking is off in training and deployment. The three capabilities are internalised into direct forward passes, leaving room for RL and adaptive reasoning later.</li>
+          <li><span class="chip">Per-cell normalised</span>Each cell counts equally regardless of its length.</li>
+          <li><span class="chip">LoRA</span>Low-rank adapters on the language-model attention projections, AdamW with linear warm-up and cosine decay.</li>
+          <li><span class="chip">Frozen vision</span>The vision encoder is not updated, which preserves pretrained visual and world knowledge.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="h-mini reveal">3 · Ablations</h3>
+    <p class="reveal">All SFT variants are trained on matched LIBERO-only data and evaluated over three seeds; GPT-6 Astra rows are zero-shot references.</p>
+    <div class="seg reveal" id="ablSeg" role="tablist" aria-label="Benchmark"></div>
+    <div class="abl reveal" id="ablation">
+      <div class="abl-panel" data-g="0"><h4>Semantic query grounding</h4><div class="chart"></div><p class="abl-take"></p></div>
+      <div class="abl-panel" data-g="1"><h4>Min ARI complexity</h4><div class="chart"></div><p class="abl-take"></p></div>
+      <div class="abl-panel" data-g="2"><h4>Closed-loop data &amp; interaction</h4><div class="chart"></div><p class="abl-take"></p></div>
+    </div>
+    <div class="legend reveal" id="ablLegend"></div>
+    <details class="tbl-view reveal"><summary>Show table</summary><div id="ablTable"></div></details>
+  </div>
+</section>
+
+<!-- ============ Part 5: Serving (Sec. 5) ============ -->
+<section class="section" id="serving">
+  <div class="wrap">
+    <p class="eyebrow"><span>05</span>Serving</p>
+    <h2 class="section-title reveal">Serving Lento 1.0: Real-Time Closed-Loop Execution with <span class="hl">RUAInfer</span></h2>
+    <p class="lede reveal">Short CoT-free cells are only half of real time. A closed-loop agent also runs a pointing model, a semantic map and a disturbance monitor on every turn, and it must not leave the arm idle between motions. RUAInfer removes three bottlenecks: growing visual history, serial multi-model overhead, and the stall between one motion and the next.</p>
+
+    <div class="ix-card reveal" id="ruainferWidget"></div>
+    <p class="caption reveal"><b>Interactive RUAInfer overview.</b> Click any cloud module in (a) to inspect its runtime role, or toggle the in-motion Observer and pre-settling overlap in (b) to see how RUAInfer eliminates idle waits and aborts stale trajectories.</p>
+
+    <div class="mech">
+      <article class="mech-card reveal">
+        <span class="mech-n">1</span>
+        <h3>Cloud: Prefix Context &amp; Co-Execution</h3>
+        <p>Each camera frame enters a shared observation buffer once. Policy keeps an append-only cached KV prefix (up to 70% hit rate) plus a replaceable live tail, co-located with pooled perception tools on one GPU.</p>
+      </article>
+      <article class="mech-card reveal">
+        <span class="mech-n">2</span>
+        <h3>Cloud: Weight-Sharing Observer</h3>
+        <p>Reusing the Policy’s resident 27B weights, a history-free Observer contrasts an old frame against a live frame during motion (>98% overlapped) and triggers an immediate mid-motion stop on physical disturbance.</p>
+      </article>
+      <article class="mech-card reveal">
+        <span class="mech-n">3</span>
+        <h3>Cloud-Edge: Pre-Settling Overlap</h3>
+        <p>As the arm settles, the robot edge streams an early preview so cloud visual encoding and perception pre-warming finish before the arm stops—cutting post-motion wait from 1,380 ms to 97 ms (14.2×).</p>
+      </article>
+    </div>
+
+    <h3 class="h-mini reveal">Prefix-stacked context, turn by turn</h3>
+    <p class="reveal">Drag the slider. Full history re-sends every past frame and its cache breaks once it must be truncated. Lento's prefix only grows by one small cell-receipt pair per turn.</p>
+    <div class="ctx-demo reveal" id="ctxDemo">
+      <div class="ctx-controls">
+        <label for="ctxTurn">Turn <b id="ctxTurnLabel">6</b></label>
+        <input type="range" id="ctxTurn" min="1" max="14" value="6">
+        <div class="legend-mini"><span><i class="sw sw-cache"></i>KV cache hit</span><span><i class="sw sw-new"></i>Prefilled this turn</span><span><i class="sw sw-img"></i>Image tokens</span></div>
+      </div>
+      <div class="ctx-row"><span class="ctx-name">Full history</span><div class="ctx-track" id="ctxFull"></div><span class="ctx-len" id="ctxFullLen"></span></div>
+      <div class="ctx-row"><span class="ctx-name lento">Lento prefix-stacked</span><div class="ctx-track" id="ctxLento"></div><span class="ctx-len" id="ctxLentoLen"></span></div>
+      <p class="fine">Illustrative block sizes. Measured on LIBERO: PEAR-27B contexts reach 113.6k tokens; Lento stays within 47.6k (31.7k mean) with up to 70% prefix KV cache hit rate.</p>
+    </div>
+
+    <h3 class="h-mini reveal">How fast, on which GPU</h3>
+    <div class="seg reveal" id="gpuSeg" role="tablist" aria-label="GPU"></div>
+    <div class="two-col tight reveal">
+      <div><h4 class="chart-title">Per-turn VLM policy decode (s)</h4><div class="chart" id="decodeChart"></div></div>
+      <div><h4 class="chart-title">End-to-end inter-action latency in simulation (s)</h4><div class="chart" id="e2eChart"></div></div>
+    </div>
+    <p class="fine reveal">Multi-turn closed-loop LIBERO-10, measured from the end of one simulated action to the start of the next, before physical transport overlap. PEAR-27B uses the same Qwen3.8-27B backbone.</p>
+
+    <div class="stat-row four reveal">
+      <div class="stat"><span class="v">97<small> ms</small></span><span class="k">post-motion wait on real Franka, down from 1,380 ms (14.2×)</span></div>
+      <div class="stat"><span class="v">172<small> ms</small></span><span class="k">Observer check in sim (417 ms real), &gt;98% hidden behind motion</span></div>
+      <div class="stat"><span class="v">0.57<small> s</small></span><span class="k">p50 inter-action latency on one B300 (Astra 10.25 s)</span></div>
+      <div class="stat"><span class="v">+12.5<small> pp</small></span><span class="k">over PEAR-27B on LIBERO-Dynamic with moving targets</span></div>
+    </div>
+
+    <div class="oss reveal">
+      <img src="assets/img/RUA infer-01.svg" alt="RUAInfer logo" class="oss-logo">
+      <p>RUAInfer, the multi-model serving runtime, and RLark, the motion-overlapped robot-cloud runtime, are open source.</p>
+      <div class="oss-links">
+        <a class="pill sm" href="https://github.com/RLinf/RUAInfer" target="_blank" rel="noopener">RUAInfer</a>
+        <a class="pill sm" href="https://github.com/RLinf/RLark" target="_blank" rel="noopener">RLark</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 6: Performance (Sec. 3) ============ -->
+<section class="section tint" id="performance">
+  <div class="wrap">
+    <p class="eyebrow"><span>06</span>Results</p>
+    <h2 class="section-title reveal">Lento 1.0 Performance: <span class="hl">Generalization</span> and Physical Deployment</h2>
+    <p class="lede reveal">Eight simulation benchmarks across single-arm, bimanual and wheeled mobile manipulation, six of them zero-shot; six general multimodal benchmarks; and three real robots with no real-world fine-tuning.</p>
+
+    <div class="sub" id="perf-sim">
+      <h3 class="h-sub reveal"><span class="sub-n">6.1</span>Simulation benchmarks and zero-shot generalization</h3>
+      <p class="reveal">Across all ten evaluation splits, Lento lifts Base Qwen from 7.04% to <b>52.44%</b> on average, close to unconstrained GPT-6 Astra at 54.40%. It beats the best prior open-weight RUA wherever one reports a number, without chain-of-thought.</p>
+      <div class="seg reveal" id="t2Seg" role="tablist" aria-label="Split"></div>
+      <div class="chart tall reveal" id="t2Chart"></div>
+      <div class="legend reveal" id="t2Legend"></div>
+      <div class="avg-strip reveal" id="t2Avg"></div>
+      <details class="tbl-view reveal"><summary>Show table</summary><div id="t2Table"></div></details>
+    </div>
+
+    <div class="sub" id="perf-capability">
+      <h3 class="h-sub reveal"><span class="sub-n">6.2</span>Core capability breakdown against GPT-6 Astra</h3>
+      <p class="reveal">Splitting performance along the three capabilities shows where the gains come from. Lento matches GPT-6 Astra on recovery without any CoT, and strong grounding plus recovery make up for the remaining gap in 3D motion.</p>
+      <div class="chart reveal" id="t3Chart"></div>
+      <div class="legend reveal" id="t3Legend"></div>
+      <div class="cap-vids reveal">
+        <figure class="cap-vid-card">
+          <div class="cap-vid-wrap">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap1_grounding.jpg" data-autoplay-inview>
+              <source src="assets/video/capabilities/cap1_grounding.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="cv-badge">① Grounding</span>
+            <b>Zero-Shot RoboLab · Marker in White Mug</b>
+            <small>Base Qwen mislocalizes onto distractors; Lento pinpoints the marker and mug rim.</small>
+          </figcaption>
+        </figure>
+        <figure class="cap-vid-card">
+          <div class="cap-vid-wrap">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap2_relmotion.jpg" data-autoplay-inview>
+              <source src="assets/video/capabilities/cap2_relmotion.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="cv-badge jade">② 3D Relative Motion</span>
+            <b>Zero-Shot RoboColiseum · Bimanual Stacking</b>
+            <small>Both humanoid arms coordinate calibrated 3D displacements to stack three red cubes.</small>
+          </figcaption>
+        </figure>
+        <figure class="cap-vid-card">
+          <div class="cap-vid-wrap">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap3_recovery.jpg" data-autoplay-inview>
+              <source src="assets/video/capabilities/cap3_recovery.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption>
+            <span class="cv-badge terra">③ Self-Correction</span>
+            <b>Zero-Shot VLABench · Shelf Book Recovery</b>
+            <small>After a missed oblique approach, Lento retracts, reorients flat, and extracts the book.</small>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="sub" id="perf-general">
+      <h3 class="h-sub reveal"><span class="sub-n">6.3</span>General multimodal capability retention</h3>
+      <p class="reveal">Robot fine-tuning did not erase what the base model knew. Evaluated under Base Qwen’s standard thinking mode across all six suites, re-enabling thinking mode preserves pretrained capabilities even though Lento is post-trained exclusively on CoT-free robot control trajectories: multimodal and spatial QA are nearly unchanged, and thinking-mode reasoning remains strong (reaching <b>93.96%</b> on AIME 2026) with only a modest dip. This retained knowledge is what lets Lento solve Sudoku, linear equations, and letter-block spelling on real robots.</p>
+      <div class="chart reveal" id="t4Chart"></div>
+      <div class="legend reveal" id="t4Legend"></div>
+    </div>
+
+    <div class="sub" id="perf-real">
+      <h3 class="h-sub reveal"><span class="sub-n">6.4</span>Real-time zero-shot physical deployment</h3>
+      <p class="reveal">Trained only in simulation, Lento runs zero-shot on single-arm Franka, bimanual ARX X5 and bimanual YAM ABC Box. Across four controlled ten-episode tabletop suites on physical Franka, Lento reaches <b>82.5%</b> average success (vs. 30.0% Base Qwen) at <b>0.89 s</b> steady-state E2E latency and <b>70.8 s</b> mean episode time—<b>12.5×</b> faster per action than GPT-6 Astra (11.10 s), <b>2.8×</b> faster than Base Qwen (2.53 s), and cutting total episode time by <b>2.3×</b> (vs. 165.9 s).</p>
+      <div class="ix-card reveal" id="realWorldChart"></div>
+
+      <div class="rw-gallery-head reveal">
+        <div>
+          <h4 class="h-mini" style="margin:0">Zero-shot real-world demo gallery</h4>
+          <p class="fine" style="margin:4px 0 0">Long static pauses trimmed · Filter by robot platform or adjust playback speed.</p>
+        </div>
+        <div class="rw-gallery-ctrls">
+          <div class="seg" id="rwPlatformSeg" role="tablist" aria-label="Robot platform">
+            <button type="button" role="tab" data-plat="all" aria-selected="true">All (15)</button>
+            <button type="button" role="tab" data-plat="franka" aria-selected="false">Franka (9)</button>
+            <button type="button" role="tab" data-plat="arx" aria-selected="false">ARX X5 (3)</button>
+            <button type="button" role="tab" data-plat="yam" aria-selected="false">YAM (3)</button>
+          </div>
+          <div class="tw-speed" id="rwSpeedBar" role="group" aria-label="Demo playback speed">
+            <button type="button" data-rate="1" aria-pressed="false">1×</button>
+            <button type="button" data-rate="2" aria-pressed="false">2×</button>
+            <button type="button" data-rate="4" aria-pressed="true">4×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="rw-grid reveal" id="rwGallery">
+        <!-- YAM ABC Box (3) -->
+        <figure class="rw-demo" data-plat="yam">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/yam_typing_hello.jpg?v=3" data-rate-default="4">
+              <source src="assets/video/real/yam_typing_hello.mp4?v=3" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag yam">YAM</span><b>Type “HELLO WORLD” (Dual-View Sync)</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="yam">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/yam_typing_lento.jpg?v=3" data-rate-default="4">
+              <source src="assets/video/real/yam_typing_lento.mp4?v=3" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag yam">YAM</span><b>Type “LENTO” (Dual-View Sync)</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="yam">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/yam_color_blocks.jpg" data-rate-default="4">
+              <source src="assets/video/real/yam_color_blocks.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag yam">YAM</span><b>Color-Matched Block Sorting</b></figcaption>
+        </figure>
+
+        <!-- ARX X5 (3) -->
+        <figure class="rw-demo" data-plat="arx">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/arx_wipe_table.jpg" data-rate-default="4">
+              <source src="assets/video/real/arx_wipe_table.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag arx">ARX X5</span><b>Table Wiping with Towel</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="arx">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/arx_drawer.jpg" data-rate-default="4">
+              <source src="assets/video/real/arx_drawer.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag arx">ARX X5</span><b>Articulated Drawer Storage</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="arx">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/arx_gum_sorting.jpg" data-rate-default="4">
+              <source src="assets/video/real/arx_gum_sorting.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag arx">ARX X5</span><b>Color-Matched Bottle Sorting</b></figcaption>
+        </figure>
+
+        <!-- Franka (9) -->
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_tablecloth_gingham.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_tablecloth_gingham.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Tablecloth Perturbation · Gingham</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_lighting.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_lighting.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Dynamic Lighting Perturbation</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_tablecloth_floral.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_tablecloth_floral.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Tablecloth Perturbation · Floral</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_disturbance.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_disturbance.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Live Human Disturbance Recovery</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_cluttered_pnp.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_cluttered_pnp.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Cluttered Multi-Object Pick-and-Place</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_spell_lento.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_spell_lento.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Spell “LENTO” with Letter Blocks</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_write_lento.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_write_lento.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Whiteboard Writing “Lento”</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_sudoku.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_sudoku.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Physical 4×4 Sudoku Solving</b></figcaption>
+        </figure>
+        <figure class="rw-demo" data-plat="franka">
+          <div class="rw-vid-box">
+            <video muted loop playsinline controls preload="metadata" poster="assets/video/real/franka_equation.jpg" data-rate-default="4">
+              <source src="assets/video/real/franka_equation.mp4" type="video/mp4">
+            </video>
+          </div>
+          <figcaption><span class="plat-tag franka">Franka</span><b>Handwritten Linear Equation Solving</b></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 7: Play with Lento (Interactive Plan A Typewriter) ============ -->
+<section class="section" id="play-with-lento">
+  <div class="wrap">
+    <p class="eyebrow"><span>07</span>Interactive Demo</p>
+    <h2 class="section-title reveal">Play with <span class="hl">Lento</span>: Type Any Word</h2>
+    <p class="lede reveal">Type up to 10 English letters below. Each letter is a real, zero-shot rollout of Lento 1.0 writing on a physical Franka arm—trained purely in simulation, with zero real-world handwriting demos.</p>
+
+    <div class="tw-shell reveal" id="typewriterApp">
+      <form class="tw-bar" id="twForm" autocomplete="off">
+        <div class="tw-input-wrap">
+          <input type="text" id="twInput" value="LENTO" maxlength="10" placeholder="Type A–Z (max 10 chars)…" aria-label="Word for Lento to write" spellcheck="false">
+          <span class="tw-count" id="twCount">5 / 10</span>
+        </div>
+        <button class="tw-submit" id="twSubmit" type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+          Write
+        </button>
+        <div class="tw-controls">
+          <div class="tw-speed" role="group" aria-label="Playback speed">
+            <button type="button" data-speed="fast" aria-pressed="true">4×</button>
+            <button type="button" data-speed="full" aria-pressed="false">1×</button>
+          </div>
+          <button class="ghost-btn" id="twReplay" type="button" title="Replay current word">↻ Replay</button>
+        </div>
+      </form>
+
+      <div class="tw-presets">
+        <span class="tw-presets-label">Try:</span>
+        <button type="button" data-word="LENTO">LENTO</button>
+        <button type="button" data-word="ROBOT">ROBOT</button>
+        <button type="button" data-word="HELLO">HELLO</button>
+        <button type="button" data-word="REAL TIME">REAL TIME</button>
+        <button type="button" data-word="STRIDING">STRIDING</button>
+        <button type="button" data-word="AI AGENT">AI AGENT</button>
+      </div>
+
+      <p class="tw-hint" id="twHint" aria-live="polite"></p>
+
+      <div class="tw-stage" id="twStage" aria-live="polite"></div>
+
+      <p class="fine center">Click any finished letter tile to replay it individually · Max 10 characters (A–Z &amp; spaces).</p>
+    </div>
+
+    <div class="pearl-showcase reveal">
+      <div class="pearl-copy">
+        <span class="plat-tag franka">Franka · Zero-Shot Drawing (12×)</span>
+        <h3>Beyond letters: <em>Girl with a Pearl Earring</em></h3>
+        <p>Transferred zero-shot from RoboPainter simulation, the exact same 27B policy executes continuous 3D marker strokes on a physical whiteboard to sketch fine-art portraits.</p>
+      </div>
+      <div class="pearl-vid-wrap">
+        <video muted loop playsinline controls preload="metadata" poster="assets/video/hero_pearl.jpg" data-autoplay-inview>
+          <source src="assets/video/hero_pearl.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 8: Lento Plays Piano (ARX X5 Bimanual, 3x default) ============ -->
+<section class="section tint" id="lento-piano">
+  <div class="wrap">
+    <p class="eyebrow"><span>08</span>Zero-Shot Musical Control</p>
+    <div class="piano-head-row reveal">
+      <div>
+        <h2 class="section-title" style="margin-bottom:10px">Lento <span class="hl">Plays Piano</span> on Bimanual ARX X5</h2>
+        <p class="lede" style="margin-bottom:0">Combining retained musical world knowledge with zero-shot bimanual key localization, Lento plays full melodies on a physical keyboard with zero piano demonstrations. Default playback is <b>3×</b> (unmute to listen).</p>
+      </div>
+      <div class="tw-speed" id="pianoSpeedBar" role="group" aria-label="Piano playback speed">
+        <button type="button" data-rate="1" aria-pressed="false">1×</button>
+        <button type="button" data-rate="2" aria-pressed="false">2×</button>
+        <button type="button" data-rate="3" aria-pressed="true">3×</button>
+      </div>
+    </div>
+
+    <div class="piano-grid reveal">
+      <figure class="piano-card">
+        <div class="piano-vid-wrap">
+          <video controls playsinline preload="metadata" poster="assets/video/piano/ode_to_joy.jpg" data-piano-vid>
+            <source src="assets/video/piano/ode_to_joy.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span class="plat-tag arx">ARX X5 · 3× Default</span>
+          <b>Ode to Joy (欢乐颂)</b>
+          <small>Beethoven’s Symphony No. 9 · Zero-shot bimanual piano key pressing</small>
+        </figcaption>
+      </figure>
+
+      <figure class="piano-card">
+        <div class="piano-vid-wrap">
+          <video controls playsinline preload="metadata" poster="assets/video/piano/twinkle_star.jpg" data-piano-vid>
+            <source src="assets/video/piano/twinkle_star.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption>
+          <span class="plat-tag arx">ARX X5 · 3× Default</span>
+          <b>Twinkle Twinkle Little Star (小星星)</b>
+          <small>Zero-shot bimanual melody execution with closed-loop visual alignment</small>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ Part 9: Citation + acknowledgement ============ -->
+<section class="section" id="citation">
+  <div class="wrap narrow">
+    <p class="eyebrow"><span>09</span>Citation</p>
+    <div class="bib reveal">
+      <button class="copy" id="copyBib" type="button">Copy</button>
+<pre id="bibtex">@article{zhang2026lento,
+  title   = {Lento 1.0: Unlocking Real-time Generalist Robot-Use Agents via Minimal-Complete Interfaces},
+  author  = {Yixian Zhang and Yi Nie and Zuojun Li and Huanming Zhang and Jing Wei and Zhipeng Hu and Wenbo Li and Jiakai Zhou and Ke Cheng and Xu Fu and Zhijun Chen and Chunyang Zhu and Xin Xu and Jiaji Rao and Xi Luo and Lei Ke and Wenhao Tang and Qiuyi Gu and Xu Chen and Rui Ao and Kangyu Li and Minhang Huang and Chao Chen and Yuzhuo Miao and Jialin Zhang and Baodong Wu and Quanlu Zhang and Boxun Li and Wenbo Ding and Yu Wang and Feng Gao and Chao Yu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <svg class="foot-logo" viewBox="352 195 1345 430" aria-hidden="true"><use href="#lentoIcon"/><use href="#lentoWord" class="lg-word" transform="translate(905 410) scale(1.45) translate(-357 -713.9)"/></svg>
+</footer>
+
+<div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+<div class="lightbox" id="lightbox" hidden><img alt=""></div>
+
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script defer src="assets/js/data.js?v=3"></script>
+<script defer src="assets/js/charts.js?v=3"></script>
+<script defer src="assets/js/diagrams.js?v=3"></script>
+<script defer src="assets/js/main.js?v=3"></script>
 </body>
 </html>
