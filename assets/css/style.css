@@ -526,6 +526,14 @@ h1 .t-strong { display: block; font-size: .62em; letter-spacing: .02em; margin-b
 .cap-evidence { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--accent-soft); font-size: 12.5px; line-height: 1.4; }
 .cap-evidence .num { font: 700 22px/1 var(--display); color: var(--accent); white-space: nowrap; }
 
+.cap-videos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+@media (max-width: 960px) { .cap-videos { grid-template-columns: 1fr; } }
+.cap-vid-card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.cap-vid-box { position: relative; aspect-ratio: 4 / 3; background: #0B1218; overflow: hidden; }
+.cap-vid-box video { width: 100%; height: 100%; object-fit: contain; display: block; }
+.cap-vid-card figcaption { padding: 12px 14px 14px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.cap-vid-card figcaption b { color: var(--ink); display: block; margin-bottom: 3px; font-family: var(--display); font-size: 13.5px; }
+
 .rollouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 36px; }
 @media (max-width: 1000px) { .rollouts { grid-template-columns: repeat(2, 1fr); } }
 .rollout { margin: 0; }

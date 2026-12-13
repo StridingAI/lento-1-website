@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=6">
+<link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -351,26 +351,32 @@
       </article>
     </div>
 
-    <!-- Scrubbable rollouts. TODO(sim videos): replace each filmstrip with the simulation clip when it arrives. -->
-    <div class="rollouts">
-      <figure class="rollout reveal" data-frames="assets/img/rollouts/relmotion_coliseum_{i}.webp" data-n="5">
-        <div class="ro-view"><img alt="Lento stacking three red cubes with two humanoid arms on RoboColiseum"></div>
-        <figcaption><b>② Relative motion</b> RoboColiseum (zero-shot): both humanoid arms stack three red cubes.</figcaption>
+    <div class="cap-videos">
+      <figure class="cap-vid-card reveal">
+        <div class="cap-vid-box">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/core_cap1_grounding.jpg">
+            <source src="assets/video/capabilities/core_cap1_grounding.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><b>① Semantic-Spatial Grounding</b>LIBERO-Pro (zero-shot): Lento grounds the target under goal-swap perturbation.</figcaption>
       </figure>
-      <figure class="rollout reveal" data-frames="assets/img/rollouts/relmotion_robocasa_{i}.webp" data-n="5">
-        <div class="ro-view"><img alt="Lento navigating around a kitchen corner to the sink on RoboCasa"></div>
-        <figcaption><b>② Relative motion</b> RoboCasa: chained base turns and translations around the corner to the sink.</figcaption>
+      <figure class="cap-vid-card reveal">
+        <div class="cap-vid-box">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/core_cap2_relmotion.jpg">
+            <source src="assets/video/capabilities/core_cap2_relmotion.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><b>② 3D Relative Motion</b>RoboColiseum (zero-shot): bimanual humanoid arms stack three blocks using relative motion only.</figcaption>
       </figure>
-      <figure class="rollout reveal" data-frames="assets/img/rollouts/recovery_vlabench_{i}.webp" data-n="5">
-        <div class="ro-view"><img alt="Lento recovering from a missed book grasp on VLABench"></div>
-        <figcaption><b>③ Self-correction</b> VLABench (zero-shot): misses the book, retracts, turns the gripper flat, extracts it.</figcaption>
-      </figure>
-      <figure class="rollout reveal" data-frames="assets/img/rollouts/recovery_franka_{i}.webp" data-n="5">
-        <div class="ro-view"><img alt="Lento re-grasping a pink block on a physical Franka arm"></div>
-        <figcaption><b>③ Self-correction</b> Real Franka (zero-shot): the first grasp closes empty; Lento re-grasps and places the block.</figcaption>
+      <figure class="cap-vid-card reveal">
+        <div class="cap-vid-box">
+          <video autoplay muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/core_cap3_recovery.jpg">
+            <source src="assets/video/capabilities/core_cap3_recovery.mp4" type="video/mp4">
+          </video>
+        </div>
+        <figcaption><b>③ Closed-Loop Self-Correction</b>VLABench (zero-shot): detects the missed book grasp, retracts, re-orients, and extracts it.</figcaption>
       </figure>
     </div>
-    <p class="fine center reveal">Move the pointer across a frame (or drag on touch) to scrub through the rollout.</p>
 
     <div class="callout reveal">
       <h3>Why these three transfer</h3>
