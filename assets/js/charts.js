@@ -344,7 +344,7 @@
     const hidden = new Set();
     const order = ['qwen', 'astra', 'lento'];
     const render = (W) => {
-      const H = Math.min(W * 0.95, 340), cx = W / 2, cy = H / 2 + 4, rad = Math.max(48, Math.min(W / 2 - 90, H / 2 - 32));
+      const H = Math.min(W * 0.84, 380), cx = W / 2, cy = H / 2 + 4, rad = Math.max(58, Math.min(W / 2 - 98, H / 2 - 34));
       const s = svgRoot(box, W, H);
       const n = R.axes.length, ang = i => -Math.PI / 2 + (i * 2 * Math.PI) / n;
       const pt = (i, v) => [cx + Math.cos(ang(i)) * rad * v / 100, cy + Math.sin(ang(i)) * rad * v / 100];
@@ -354,8 +354,8 @@
         el('line', { x1: cx, y1: cy, x2: x, y2: y, class: 'c-grid' }, s);
         const [lx, ly] = pt(i, 108);
         const isTopBottom = Math.abs(lx - cx) < 8;
-        const dy = isTopBottom ? (ly < cy ? -3 : 9) : 3.5;
-        const t = el('text', { x: lx, y: ly + dy, 'text-anchor': isTopBottom ? 'middle' : (lx > cx ? 'start' : 'end'), class: 'c-label', style: 'font-size:10px' }, s);
+        const dy = isTopBottom ? (ly < cy ? -4 : 11) : 4;
+        const t = el('text', { x: lx, y: ly + dy, 'text-anchor': isTopBottom ? 'middle' : (lx > cx ? 'start' : 'end'), class: 'c-label', style: 'font-size:11.5px' }, s);
         t.textContent = a; return t;
       });
       order.forEach(k => {
@@ -394,7 +394,7 @@
   function scatterChart() {
     const box = document.getElementById('scatter');
     const render = (W) => {
-      const H = Math.min(W * 0.98, 330), padL = 16, padB = 30, padT = 22, padR = 10;
+      const H = Math.min(W * 0.84, 380), padL = 16, padB = 30, padT = 22, padR = 10;
       const s = svgRoot(box, W, H);
       const X = v => padL + v * (W - padL - padR), Y = v => padT + (1 - v) * (H - padT - padB);
       const mk = el('marker', { id: 'arr', viewBox: '0 0 10 10', refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: 'auto-start-reverse' }, s.querySelector('defs'));
