@@ -966,15 +966,31 @@ i.m { font-family: "Times New Roman", "STIX Two Text", Georgia, serif; font-size
 /* =========================================================
    6.2 Capability Sim Videos, 6.4 Real-World Gallery & Piano
    ========================================================= */
-.cap-vids { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.cap-cmp-groups { display: flex; flex-direction: column; gap: 26px; margin-top: 26px; }
+.cap-cmp-group { display: flex; flex-direction: column; gap: 10px; }
+.cap-cmp-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.cap-cmp-task { font: 500 13.5px/1.3 var(--display); color: var(--ink); }
+.cap-cmp-task code { font-size: 12px; }
+.cap-vids { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 @media (max-width: 960px) { .cap-vids { grid-template-columns: 1fr; } }
 .cap-vid-card {
   margin: 0; border-radius: 16px; overflow: hidden; background: var(--surface);
   border: 1px solid var(--line); box-shadow: var(--shadow); display: flex; flex-direction: column;
 }
-.cap-vid-wrap { aspect-ratio: 16 / 10; background: #0E171F; overflow: hidden; }
-.cap-vid-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cap-vid-card.ours { border-color: var(--terra); box-shadow: 0 8px 24px -10px rgba(181, 83, 59, 0.28); }
+.cap-vid-wrap { aspect-ratio: 4 / 3; background: #0B1218; overflow: hidden; }
+.cap-vid-wrap video { width: 100%; height: 100%; object-fit: contain; display: block; }
 .cap-vid-card figcaption { padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.cap-vid-card figcaption.cap-model-cap { flex-direction: row; align-items: center; justify-content: space-between; padding: 11px 14px; }
+.cv-model { font: 600 13.5px/1.2 var(--display); color: var(--ink); display: inline-flex; align-items: center; gap: 7px; }
+.cv-model::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--s-qwen); }
+.cv-model.astra::before { background: var(--s-astra); }
+.cv-model.lento::before { background: var(--s-lento); }
+.cv-model.lento { color: var(--terra); }
+.cv-status { font: 700 11px/1 var(--display); letter-spacing: .06em; padding: 4px 8px; border-radius: 999px; }
+.cv-status.pass { background: rgba(61, 110, 98, 0.14); color: #2D5C50; }
+.cv-status.fail { background: rgba(140, 148, 160, 0.18); color: var(--muted); }
+[data-theme="dark"] .cv-status.pass { background: rgba(94, 179, 158, 0.2); color: #7ED4BE; }
 .cap-vid-card b { font: 600 13.5px/1.3 var(--display); color: var(--ink); }
 .cap-vid-card small { font-size: 12.5px; line-height: 1.45; color: var(--muted); }
 .cv-badge {

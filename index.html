@@ -21,7 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<link rel="stylesheet" href="assets/css/style.css?v=7">
+<link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 
@@ -585,43 +585,135 @@ robo.<b>move_delta</b>(dxyz=[0.00, 0.00, 0.10], ...)</code></pre></div>
       <p class="reveal">Splitting performance along the three capabilities shows where the gains come from. Lento matches GPT-6 Astra on recovery without any CoT, and strong grounding plus recovery make up for the remaining gap in 3D motion.</p>
       <div class="chart reveal" id="t3Chart"></div>
       <div class="legend reveal" id="t3Legend"></div>
-      <div class="cap-vids reveal">
-        <figure class="cap-vid-card">
-          <div class="cap-vid-wrap">
-            <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap1_grounding.jpg" data-autoplay-inview>
-              <source src="assets/video/capabilities/cap1_grounding.mp4" type="video/mp4">
-            </video>
+      <div class="cap-cmp-groups reveal">
+        <!-- Capability 1: Semantic-Spatial Grounding -->
+        <div class="cap-cmp-group">
+          <div class="cap-cmp-head">
+            <span class="cv-badge">① Semantic-Spatial Grounding</span>
+            <span class="cap-cmp-task">LIBERO-Pro · Goal-Swap Perturbation (with MolmoPoint overlay)</span>
           </div>
-          <figcaption>
-            <span class="cv-badge">① Grounding</span>
-            <b>Zero-Shot RoboLab · Marker in White Mug</b>
-            <small>Base Qwen mislocalizes onto distractors; Lento pinpoints the marker and mug rim.</small>
-          </figcaption>
-        </figure>
-        <figure class="cap-vid-card">
-          <div class="cap-vid-wrap">
-            <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap2_relmotion.jpg" data-autoplay-inview>
-              <source src="assets/video/capabilities/cap2_relmotion.mp4" type="video/mp4">
-            </video>
+          <div class="cap-vids">
+            <figure class="cap-vid-card">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap1_qwen.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/cap1_qwen.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model qwen">Base Qwen</span>
+                <span class="cv-status fail">FAIL</span>
+              </figcaption>
+            </figure>
+            <figure class="cap-vid-card">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap1_astra.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/cap1_astra.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model astra">GPT-6 Astra</span>
+                <span class="cv-status pass">PASS</span>
+              </figcaption>
+            </figure>
+            <figure class="cap-vid-card ours">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/core_cap1_grounding.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/core_cap1_grounding.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model lento">Lento (Ours)</span>
+                <span class="cv-status pass">PASS</span>
+              </figcaption>
+            </figure>
           </div>
-          <figcaption>
+        </div>
+
+        <!-- Capability 2: 3D Relative Motion -->
+        <div class="cap-cmp-group">
+          <div class="cap-cmp-head">
             <span class="cv-badge jade">② 3D Relative Motion</span>
-            <b>Zero-Shot RoboColiseum · Bimanual Stacking</b>
-            <small>Both humanoid arms coordinate calibrated 3D displacements to stack three red cubes.</small>
-          </figcaption>
-        </figure>
-        <figure class="cap-vid-card">
-          <div class="cap-vid-wrap">
-            <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap3_recovery.jpg" data-autoplay-inview>
-              <source src="assets/video/capabilities/cap3_recovery.mp4" type="video/mp4">
-            </video>
+            <span class="cap-cmp-task">RoboCasa · BreadSelection (Relative-Motion-Only, no <code>move_pose</code>)</span>
           </div>
-          <figcaption>
-            <span class="cv-badge terra">③ Self-Correction</span>
-            <b>Zero-Shot VLABench · Shelf Book Recovery</b>
-            <small>After a missed oblique approach, Lento retracts, reorients flat, and extracts the book.</small>
-          </figcaption>
-        </figure>
+          <div class="cap-vids">
+            <figure class="cap-vid-card">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap2_qwen.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/cap2_qwen.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model qwen">Base Qwen</span>
+                <span class="cv-status fail">FAIL</span>
+              </figcaption>
+            </figure>
+            <figure class="cap-vid-card">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap2_astra.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/cap2_astra.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model astra">GPT-6 Astra</span>
+                <span class="cv-status fail">FAIL</span>
+              </figcaption>
+            </figure>
+            <figure class="cap-vid-card ours">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/core_cap2_relmotion.jpg?v=2" data-autoplay-inview>
+                  <source src="assets/video/capabilities/core_cap2_relmotion.mp4?v=2" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model lento">Lento (Ours)</span>
+                <span class="cv-status pass">PASS</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <!-- Capability 3: Closed-Loop Self-Correction -->
+        <div class="cap-cmp-group">
+          <div class="cap-cmp-head">
+            <span class="cv-badge terra">③ Closed-Loop Self-Correction</span>
+            <span class="cap-cmp-task">VLABench · Select Book (Zero-Shot Recovery)</span>
+          </div>
+          <div class="cap-vids">
+            <figure class="cap-vid-card">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap3_qwen.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/cap3_qwen.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model qwen">Base Qwen</span>
+                <span class="cv-status fail">FAIL</span>
+              </figcaption>
+            </figure>
+            <figure class="cap-vid-card">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/cap3_astra.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/cap3_astra.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model astra">GPT-6 Astra</span>
+                <span class="cv-status pass">PASS</span>
+              </figcaption>
+            </figure>
+            <figure class="cap-vid-card ours">
+              <div class="cap-vid-wrap">
+                <video muted loop playsinline controls preload="metadata" poster="assets/video/capabilities/core_cap3_recovery.jpg" data-autoplay-inview>
+                  <source src="assets/video/capabilities/core_cap3_recovery.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="cap-model-cap">
+                <span class="cv-model lento">Lento (Ours)</span>
+                <span class="cv-status pass">PASS</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
       </div>
     </div>
 
