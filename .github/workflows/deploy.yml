@@ -12,13 +12,26 @@ jobs:
     steps:
       - name: Checkout StridingAI/lento-1-website
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Sync static site to lento-1/lento-1.github.io
-        uses: peaceiris/actions-gh-pages@v4
-        with:
-          personal_token: ${{ secrets.LENTO_PAGES_TOKEN }}
-          external_repository: lento-1/lento-1.github.io
-          publish_branch: main
-          publish_dir: ./
-          exclude_assets: '.github,.git'
-          commit_message: 'Sync from StridingAI/lento-1-website'
+        env:
+          TOKEN: ${{ secrets.LENTO_PAGES_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::Secret LENTO_PAGES_TOKEN is empty or not set."
+            exit 1
+          fi
+          git clone --depth 1 "https://x-access-token:${TOKEN}@github.com/lento-1/lento-1.github.io.git" /tmp/pages_repo
+          rsync -a --delete --exclude='.git' --exclude='.github' ./ /tmp/pages_repo/
+          cd /tmp/pages_repo
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Site is already up to date with lento-1/lento-1.github.io."
+          else
+            git commit -m "Sync from StridingAI/lento-1-website (${GITHUB_SHA::7})"
+            git -c http.postBuffer=524288000 push origin main
+          fi
