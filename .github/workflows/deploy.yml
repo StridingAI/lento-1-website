@@ -1,0 +1,24 @@
+name: Deploy to lento-1.github.io
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout StridingAI/lento-1-website
+        uses: actions/checkout@v4
+
+      - name: Sync static site to lento-1/lento-1.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.LENTO_PAGES_DEPLOY_KEY }}
+          external_repository: lento-1/lento-1.github.io
+          publish_branch: main
+          publish_dir: ./
+          exclude_assets: '.github,.git'
+          commit_message: 'Sync from StridingAI/lento-1-website'
