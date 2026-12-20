@@ -18,11 +18,11 @@ window.LENTO_DATA = {
     { key: 'lento', label: 'Lento', total: 0.89, infer: 0.50, rest: 0.39 }
   ],
 
-  // Table 2 / Fig. 1 (1211): all 10 evaluation splits (* = zero-shot unseen).
+  // Table 1 / Fig. 1 (arXiv v2): all 10 evaluation splits (* = zero-shot unseen).
   radar: {
-    axes: ['LIBERO-Pro*', 'RoboCasa-U*', 'RoboPainter-U*', 'VLABench*', 'RoboLab*', 'RoboColiseum*', 'RoboPainter-S', 'RoboCasa-S', 'RoboTwin', 'LIBERO'],
+    axes: ['LIBERO-Pro*', 'RoboCasa-U*', 'RoboPainter-U*', 'VLABench*', 'RoboLab*', 'RoboColiseum*', 'RoboPainter-S', 'RoboCasa-S', 'RoboTwin', 'LIBERO-130'],
     metric: ['SR %', 'SR %', 'Mean IoU', 'SR %', 'SR %', 'Score', 'Mean IoU', 'SR %', 'SR %', 'SR %'],
-    lento: [76.67, 8.33, 31.82, 65.50, 55.50, 59.00, 39.50, 39.21, 64.00, 84.87],
+    lento: [81.25, 10.42, 39.38, 71.00, 63.30, 62.36, 42.97, 47.06, 64.00, 85.38],
     astra: [84.00, 4.17, 20.94, 79.80, 63.89, 76.10, 25.25, 55.88, 54.00, 80.00],
     qwen:  [6.41,  0.00,  0.00, 14.00, 10.56, 32.75,  0.00,  0.00,  1.33,  5.38]
   },
@@ -37,8 +37,8 @@ window.LENTO_DATA = {
       tip: 'Base Qwen at the same Min ARI: 6.41% on LIBERO-Pro, 7.04% averaged over all ten splits.' },
     { key: 'vla', lines: ['Specialist', 'VLAs'], label: 'Specialist VLAs', sub: 'π0.5 · OOD collapse', x: 0.87, y: 0.24,
       tip: 'Demonstration-trained VLAs act fast but often break when layouts, objects or instructions shift (LIBERO-Pro).' },
-    { key: 'lento', lines: ['Lento', '(Ours, 27B)'], label: 'Lento (Ours, 27B)', sub: '76.7% OOD · 0.89 s', x: 0.78, y: 0.67,
-      tip: 'Lento: 76.67% zero-shot on LIBERO-Pro, 0.57 s median sim inter-action on 1× B300, 0.89 s real E2E latency (12.5× faster than Astra).' }
+    { key: 'lento', lines: ['Lento', '(Ours, 27B)'], label: 'Lento (Ours, 27B)', sub: '81.3% OOD · 0.89 s', x: 0.78, y: 0.67,
+      tip: 'Lento: 81.25% zero-shot on LIBERO-Pro, 56.71% average across all ten splits (surpassing GPT-6 Astra at 54.40%), 0.57 s median sim inter-action on 1× B300, 0.89 s real E2E latency (12.5× faster than Astra).' }
   ],
 
   // Table 1: controlled three-seed ARI comparison (GPT-6 Astra zero-shot; Base Qwen at I*).
@@ -54,25 +54,25 @@ window.LENTO_DATA = {
     qwen: { 'LIBERO-Pro': 6.41, 'RoboTwin': 1.33, 'RoboCasa': 0.00, 'Overall': 3.3 }
   },
 
-  // Table 2: overall simulation performance (three seeds).
+  // Table 1 (arXiv v2): overall simulation performance (three seeds).
   table2: {
     seen: [
-      { name: 'LIBERO', emb: 'Single-arm tabletop', metric: 'SR (%)', prior: 74.4, priorBy: 'PEAR', qwen: 5.38, astra: 80.00, lento: 84.87 },
+      { name: 'LIBERO-130', emb: 'Single-arm tabletop', metric: 'SR (%)', prior: 74.4, priorBy: 'PEAR', qwen: 5.38, astra: 80.00, lento: 85.38 },
       { name: 'RoboTwin', emb: 'Bimanual tabletop', metric: 'SR (%)', prior: 22.6, priorBy: 'CaPtain', qwen: 1.33, astra: 54.00, lento: 64.00 },
-      { name: 'RoboCasa-Seen', emb: 'Wheeled mobile kitchen', metric: 'SR (%)', prior: null, qwen: 0.00, astra: 55.88, lento: 39.21 },
-      { name: 'RoboPainter-Seen', emb: '3D brush trajectory', metric: 'Mean IoU', prior: null, qwen: 0.00, astra: 25.25, lento: 39.50 }
+      { name: 'RoboCasa-Seen', emb: 'Wheeled mobile kitchen', metric: 'SR (%)', prior: null, qwen: 0.00, astra: 55.88, lento: 47.06 },
+      { name: 'RoboPainter-Seen', emb: '3D brush trajectory', metric: 'Mean IoU', prior: null, qwen: 0.00, astra: 25.25, lento: 42.97 }
     ],
     unseen: [
-      { name: 'LIBERO-Pro', emb: 'Single-arm perturbed', metric: 'SR (%)', prior: 68.6, priorBy: 'CaPtain', qwen: 6.41, astra: 84.00, lento: 76.67 },
-      { name: 'RoboCasa-Unseen', emb: 'Wheeled mobile OOD', metric: 'SR (%)', prior: null, qwen: 0.00, astra: 4.17, lento: 8.33 },
-      { name: 'RoboPainter-Unseen', emb: 'Caoshu & oil brush', metric: 'Mean IoU', prior: null, qwen: 0.00, astra: 20.94, lento: 31.82 },
-      { name: 'VLABench', emb: '4-camera single-arm', metric: 'SR (%)', prior: null, qwen: 14.00, astra: 79.80, lento: 65.50 },
-      { name: 'RoboLab', emb: 'DROID single-arm', metric: 'SR (%)', prior: 39.3, priorBy: 'RoMA', qwen: 10.56, astra: 63.89, lento: 55.50 },
-      { name: 'RoboColiseum', emb: 'Bimanual humanoid', metric: 'Score', prior: null, qwen: 32.75, astra: 76.10, lento: 59.00 }
+      { name: 'LIBERO-Pro', emb: 'Single-arm perturbed', metric: 'SR (%)', prior: 68.6, priorBy: 'CaPtain', qwen: 6.41, astra: 84.00, lento: 81.25 },
+      { name: 'RoboCasa-Unseen', emb: 'Wheeled mobile OOD', metric: 'SR (%)', prior: null, qwen: 0.00, astra: 4.17, lento: 10.42 },
+      { name: 'RoboPainter-Unseen', emb: 'Caoshu & oil brush', metric: 'Mean IoU', prior: null, qwen: 0.00, astra: 20.94, lento: 39.38 },
+      { name: 'VLABench', emb: '4-camera single-arm', metric: 'SR (%)', prior: null, qwen: 14.00, astra: 79.80, lento: 71.00 },
+      { name: 'RoboLab', emb: 'DROID single-arm', metric: 'SR (%)', prior: 39.3, priorBy: 'RoMA', qwen: 10.56, astra: 63.89, lento: 63.30 },
+      { name: 'RoboColiseum', emb: 'Bimanual humanoid', metric: 'Score', prior: null, qwen: 32.75, astra: 76.10, lento: 62.36 }
     ],
-    seenAverage: { qwen: 1.68, astra: 53.78, lento: 56.90 },
-    unseenAverage: { qwen: 10.62, astra: 54.82, lento: 49.47 },
-    average: { qwen: 7.04, astra: 54.40, lento: 52.44 }
+    seenAverage: { qwen: 1.68, astra: 53.78, lento: 59.85 },
+    unseenAverage: { qwen: 10.62, astra: 54.82, lento: 54.62 },
+    average: { qwen: 7.04, astra: 54.40, lento: 56.71 }
   },
 
   // Table 5 (1211): zero-shot physical Franka evaluation (10 episodes per suite).
@@ -93,7 +93,7 @@ window.LENTO_DATA = {
     caps: ['Target Grounding Accuracy', 'Relative-Motion-Only Success', 'Recovered Success Rate'],
     short: ['① Grounding', '② 3D relative motion', '③ Self-correction'],
     qwen:  [21.07, 0.79, 10.28],
-    lento: [60.31, 39.35, 46.55],
+    lento: [60.31, 39.35, 49.42],
     astra: [78.83, 51.21, 47.31]
   },
 
@@ -107,7 +107,7 @@ window.LENTO_DATA = {
 
   // Table 6 (training ablations), LIBERO-only SFT, three seeds. Layout 2-4-4.
   ablation: {
-    suites: ['Avg.', 'LIBERO', 'LIBERO-Pro', 'RoboLab', 'VLABench'],
+    suites: ['Avg.', 'LIBERO-130', 'LIBERO-Pro', 'RoboLab', 'VLABench'],
     groups: [
       { title: 'Semantic query grounding', take: 'Words + MolmoPoint beat raw pixels: 29.5 → 51.0 avg.',
         rows: [
